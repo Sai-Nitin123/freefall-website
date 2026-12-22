@@ -5,16 +5,26 @@ import { Check, Copy } from "lucide-react";
 
 interface CodeBlockProps {
   title?: string;
-  language: string;
-  content: string;
+  label?: string;
+  language?: string;
+  content?: string;
+  code?: string;
 }
 
-export function CodeBlock({ title, language, content }: CodeBlockProps) {
+export function CodeBlock({
+  title,
+  label,
+  language,
+  content,
+  code,
+}: CodeBlockProps) {
   const [copied, setCopied] = useState(false);
+  const text = content ?? code ?? "";
+  const heading = title ?? label ?? language ?? "Code";
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(content);
+      await navigator.clipboard.writeText(text);
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
@@ -25,7 +35,7 @@ export function CodeBlock({ title, language, content }: CodeBlockProps) {
   return (
     <div className="my-4 overflow-hidden rounded-xl border border-surface-border bg-[#07090f]">
       <div className="flex items-center justify-between border-b border-surface-border px-4 py-2 text-xs text-slate-400">
-        <span className="font-mono">{title ?? language}</span>
+        <span className="font-mono">{heading}</span>
         <button
           type="button"
           onClick={handleCopy}
@@ -45,7 +55,7 @@ export function CodeBlock({ title, language, content }: CodeBlockProps) {
         </button>
       </div>
       <pre className="overflow-x-auto p-4 text-sm leading-relaxed text-slate-200 font-mono">
-        <code>{content}</code>
+        <code>{text}</code>
       </pre>
     </div>
   );
