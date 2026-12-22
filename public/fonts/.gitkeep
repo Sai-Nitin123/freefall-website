@@ -1,0 +1,2 @@
+# Place your custom font files (.woff2, .ttf) in this folder.
+# Then load them via next/font/local in src/app/layout.tsx.

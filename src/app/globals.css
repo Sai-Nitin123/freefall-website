@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* Unified aesthetic dark theme tokens for all reference & guide pages */
+    --bg-canvas: #090b10;
+    --bg-surface: #121622;
+    --bg-muted: #1a2033;
+    --bg-invert: #6366f1;
+    --border-color: #263047;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --text-invert: #ffffff;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #090b10;
+    color: #e2e8f0;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #090b10;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #334155;
+  }
+}
+
+@layer components {
+  .nb-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    box-shadow: 0 4px 24px -8px rgba(0, 0, 0, 0.45);
+  }
+
+  .nb-card-sm {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+  }
+
+  .nb-btn {
+    border: 1px solid var(--border-color);
+    border-radius: 0.625rem;
+    transition: all 0.15s ease;
+  }
+
+  .nb-btn:hover {
+    border-color: #6366f1;
+    transform: translateY(-1px);
+  }
+
+  .nb-input {
+    background-color: #0d111a;
+    border: 1px solid var(--border-color);
+    border-radius: 0.625rem;
+    color: var(--text-primary);
+  }
+
+  .nb-input:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+  }
+}
+
+@layer utilities {
+  .glow-brand {
+    box-shadow: 0 0 30px -5px rgba(99, 102, 241, 0.3);
+  }
+  .glow-brand-sm {
+    box-shadow: 0 0 15px -3px rgba(99, 102, 241, 0.25);
+  }
+  .bg-grid-pattern {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
