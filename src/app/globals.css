@@ -7,16 +7,23 @@
     --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-    /* Burgundy & Cream dark theme tokens */
-    --bg-canvas: #1a0d12;
-    --bg-surface: #231118;
-    --bg-muted: #2d161e;
-    --bg-invert: #c96a7a;
-    --border-color: #4a1d2a;
-    --text-primary: #fdf6e3;
-    --text-secondary: #d4c4b0;
-    --text-muted: #9a8a7a;
-    --text-invert: #1a0d12;
+    /* Freefall brand theme: teal #00D4AA + blue #0066FF on deep slate */
+    --bg-canvas: #080f16;
+    --bg-surface: #0d1620;
+    --bg-muted: #131f2d;
+    --bg-invert: #00d4aa;
+    --border-color: #1e2d3d;
+    --text-primary: #e8f4f8;
+    --text-secondary: #a8c8d8;
+    --text-muted: #6a8a9a;
+    --text-invert: #080f16;
+
+    /* Brand accent colors */
+    --brand-teal: #00d4aa;
+    --brand-blue: #0066ff;
+    --brand-teal-rgb: 0, 212, 170;
+    --brand-blue-rgb: 0, 102, 255;
+    --brand-gradient: linear-gradient(135deg, #00d4aa 0%, #0066ff 100%);
   }
 
   html {
@@ -25,8 +32,8 @@
   }
 
   body {
-    background-color: #1a0d12;
-    color: #fdf6e3;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -39,14 +46,14 @@
     height: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #1a0d12;
+    background: var(--bg-canvas);
   }
   ::-webkit-scrollbar-thumb {
-    background: #4a1d2a;
+    background: var(--border-color);
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #6b2430;
+    background: #2a3f50;
   }
 }
 
@@ -71,12 +78,12 @@
   }
 
   .nb-btn:hover {
-    border-color: #c96a7a;
+    border-color: var(--brand-teal);
     transform: translateY(-1px);
   }
 
   .nb-input {
-    background-color: #231118;
+    background-color: var(--bg-surface);
     border: 1px solid var(--border-color);
     border-radius: 0.625rem;
     color: var(--text-primary);
@@ -84,20 +91,33 @@
 
   .nb-input:focus {
     outline: none;
-    border-color: #c96a7a;
-    box-shadow: 0 0 0 2px rgba(201, 106, 122, 0.25);
+    border-color: var(--brand-teal);
+    box-shadow: 0 0 0 2px rgba(0, 212, 170, 0.25);
   }
 }
 
 @layer utilities {
   .glow-brand {
-    box-shadow: 0 0 30px -5px rgba(184, 80, 96, 0.35);
+    box-shadow: 0 0 24px -4px rgba(var(--brand-teal-rgb), 0.55),
+      0 0 48px -12px rgba(var(--brand-blue-rgb), 0.35);
   }
   .glow-brand-sm {
-    box-shadow: 0 0 15px -3px rgba(184, 80, 96, 0.25);
+    box-shadow: 0 0 15px -3px rgba(var(--brand-teal-rgb), 0.35);
+  }
+  .text-gradient-brand {
+    background: var(--brand-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .bg-gradient-brand {
+    background: var(--brand-gradient);
+  }
+  .border-gradient-brand {
+    border-image: var(--brand-gradient) 1;
   }
   .bg-grid-pattern {
-    background-image: radial-gradient(rgba(253, 246, 227, 0.08) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(232, 244, 248, 0.08) 1px, transparent 1px);
     background-size: 24px 24px;
   }
 }
