@@ -9,7 +9,7 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
           <div className="space-y-3">
             <BrandLogo />
-            <p className="text-sm text-slate-400 max-w-xs">
+            <p className="text-sm text-[var(--text-secondary)] max-w-xs">
               {siteConfig.tagline}
             </p>
           </div>

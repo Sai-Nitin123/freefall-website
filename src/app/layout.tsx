@@ -26,7 +26,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="min-h-screen flex flex-col font-sans bg-surface text-slate-200">
+      <body className="min-h-screen flex flex-col font-sans bg-surface text-[var(--text-primary)]">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
