@@ -332,9 +332,9 @@ function ServiceCard({ service }: { service: typeof SYSTEM_SERVICES[0] }) {
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
             <h3 className="font-mono text-sm font-black text-[var(--text-primary)] truncate">{service.name}</h3>
-            <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-mono text-[9px] font-bold uppercase bg-[var(--${statusConfig.color})]/15 text-[var(--${statusConfig.color})] border border-[var(--${statusConfig.color})]/30`}>
+            <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-mono text-[9px] font-bold uppercase bg-[var(--${config.color})]/15 text-[var(--${config.color})] border border-[var(--${config.color})]/30`}>
               <StatusIcon className="h-2.5 w-2.5" />
-              {statusConfig.label}
+              {config.label}
             </span>
           </div>
           <div className="mt-2 grid grid-cols-4 gap-2 text-xs">
