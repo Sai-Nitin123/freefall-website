@@ -3,13 +3,15 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { AiHelpWidget } from "@/components/AiHelpWidget";
 import { siteConfig } from "@/data/site";
+import { Poppins } from "next/font/google";
 import "./globals.css";
 
-/**
- * Custom Fonts:
- * Once you place your font files in /public/fonts/, import `localFont` from
- * `next/font/local`, define your font variable, and attach it to <html>.
- */
+const poppins = Poppins({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+  weight: ["300", "400", "500", "600", "700", "800"],
+});
 
 export const metadata: Metadata = {
   title: {
@@ -25,7 +27,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={poppins.variable}>
       <body className="min-h-screen flex flex-col font-sans bg-surface text-[var(--text-primary)]">
         <Navbar />
         <main className="flex-1">{children}</main>

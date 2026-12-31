@@ -152,7 +152,7 @@ const METRIC_CARDS = [
     change: "+12.3%",
     trend: "up",
     icon: Activity,
-    color: "brand-teal",
+    color: "brand-indigo",
     history: generateMetricHistory(12400, 2000),
     unit: "req/hr",
   },
@@ -163,7 +163,7 @@ const METRIC_CARDS = [
     change: "-8.2%",
     trend: "down",
     icon: Zap,
-    color: "brand-blue",
+    color: "brand-violet",
     history: generateMetricHistory(247, 50),
     unit: "ms",
   },
@@ -222,7 +222,7 @@ const RECENT_ACTIVITY = [
 ];
 
 const ACTIVITY_TYPES = {
-  deploy: { icon: Upload, label: "DEPLOY", color: "brand-teal" },
+  deploy: { icon: Upload, label: "DEPLOY", color: "brand-indigo" },
   alert: { icon: AlertTriangle, label: "ALERT", color: "brand-red" },
   sync: { icon: RefreshCw, label: "SYNC", color: "brand-blue" },
   key: { icon: Key, label: "API KEY", color: "brand-purple" },
@@ -279,7 +279,7 @@ function MetricCard({ metric }: { metric: typeof METRIC_CARDS[0] }) {
 
   return (
     <div className="nb-card relative overflow-hidden group">
-      <div className="absolute inset-0 bg-gradient-to-br from-[var(--brand-teal)]/5 via-transparent to-[var(--brand-blue)]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+      <div className="absolute inset-0 bg-gradient-to-br from-[var(--brand-indigo)]/5 via-transparent to-[var(--brand-violet)]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
       <div className="relative p-4 space-y-3">
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-2">
@@ -393,16 +393,16 @@ function QuickActionButton({ action }: { action: typeof QUICK_ACTIONS[0] }) {
       href={action.href}
       className={`nb-btn group flex flex-col items-start gap-3 p-4 border-2 transition-all duration-200 ${
         action.primary
-          ? "bg-[var(--bg-invert)] text-[var(--text-invert)] border-[var(--brand-teal)] hover:border-[var(--brand-blue)] hover:shadow-[0_0_20px_rgba(0,212,170,0.3)]"
-          : "bg-[var(--bg-surface)] text-[var(--text-primary)] border-[var(--border-color)] hover:border-[var(--brand-teal)]/50 hover:bg-[var(--bg-muted)]"
+          ? "bg-[var(--bg-invert)] text-[var(--text-invert)] border-[var(--brand-indigo)] hover:border-[var(--brand-violet)] hover:shadow-[0_0_20px_rgba(99,102,241,0.3)]"
+          : "bg-[var(--bg-surface)] text-[var(--text-primary)] border-[var(--border-color)] hover:border-[var(--brand-indigo)]/50 hover:bg-[var(--bg-muted)]"
       }`}
     >
       <div className="flex items-center justify-between w-full">
         <div className="flex items-center gap-3">
           <div className={`inline-flex h-10 w-10 items-center justify-center rounded-xl ${
-            action.primary ? "bg-[var(--brand-teal)]/20" : "bg-[var(--bg-muted)]"
+            action.primary ? "bg-[var(--brand-indigo)]/20" : "bg-[var(--bg-muted)]"
           }`}>
-            <Icon className={`h-5 w-5 ${action.primary ? "text-[var(--brand-teal)]" : "text-[var(--text-secondary)]"}`} />
+            <Icon className={`h-5 w-5 ${action.primary ? "text-[var(--brand-indigo)]" : "text-[var(--text-secondary)]"}`} />
           </div>
           <div>
             <p className="font-mono text-xs font-bold uppercase tracking-wide">{action.label}</p>

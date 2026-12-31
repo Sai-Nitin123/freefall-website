@@ -4,26 +4,28 @@
 
 @layer base {
   :root {
-    --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --font-sans: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-    /* Freefall brand theme: teal #00D4AA + blue #0066FF on deep slate */
-    --bg-canvas: #080f16;
-    --bg-surface: #0d1620;
-    --bg-muted: #131f2d;
-    --bg-invert: #00d4aa;
-    --border-color: #1e2d3d;
-    --text-primary: #e8f4f8;
-    --text-secondary: #a8c8d8;
-    --text-muted: #6a8a9a;
-    --text-invert: #080f16;
+    /* Freefall brand theme: indigo/violet on deep charcoal */
+    --bg-canvas: #0a0a0f;
+    --bg-surface: #12121a;
+    --bg-muted: #1a1a24;
+    --bg-invert: #ffffff;
+    --border-color: #2a2a3a;
+    --text-primary: #f0f0f5;
+    --text-secondary: #b8b8c8;
+    --text-muted: #7a7a8a;
+    --text-invert: #0a0a0f;
 
-    /* Brand accent colors */
-    --brand-teal: #00d4aa;
-    --brand-blue: #0066ff;
-    --brand-teal-rgb: 0, 212, 170;
-    --brand-blue-rgb: 0, 102, 255;
-    --brand-gradient: linear-gradient(135deg, #00d4aa 0%, #0066ff 100%);
+    /* Brand accent colors: indigo → violet → fuchsia */
+    --brand-indigo: #6366f1;
+    --brand-violet: #8b5cf6;
+    --brand-fuchsia: #d946ef;
+    --brand-indigo-rgb: 99, 102, 241;
+    --brand-violet-rgb: 139, 92, 246;
+    --brand-fuchsia-rgb: 217, 70, 239;
+    --brand-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #d946ef 100%);
   }
 
   html {
@@ -98,17 +100,21 @@
 
 @layer utilities {
   .glow-brand {
-    box-shadow: 0 0 24px -4px rgba(var(--brand-teal-rgb), 0.55),
-      0 0 48px -12px rgba(var(--brand-blue-rgb), 0.35);
+    box-shadow: 0 0 24px -4px rgba(var(--brand-indigo-rgb), 0.55),
+      0 0 48px -12px rgba(var(--brand-violet-rgb), 0.35);
   }
   .glow-brand-sm {
-    box-shadow: 0 0 15px -3px rgba(var(--brand-teal-rgb), 0.35);
+    box-shadow: 0 0 15px -3px rgba(var(--brand-indigo-rgb), 0.35);
   }
   .text-gradient-brand {
     background: var(--brand-gradient);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
+  }
+
+  .bg-gradient-brand {
+    background: var(--brand-gradient);
   }
   .bg-gradient-brand {
     background: var(--brand-gradient);
