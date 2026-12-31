@@ -80,7 +80,7 @@
   }
 
   .nb-btn:hover {
-    border-color: var(--brand-teal);
+    border-color: var(--brand-violet);
     transform: translateY(-1px);
   }
 
