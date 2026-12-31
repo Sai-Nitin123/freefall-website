@@ -191,7 +191,17 @@ const METRIC_CARDS = [
   },
 ];
 
-const SYSTEM_SERVICES = [
+type ServiceStatus = "healthy" | "degraded" | "maintenance";
+
+const SYSTEM_SERVICES: Array<{
+  id: string;
+  name: string;
+  status: ServiceStatus;
+  latency: number;
+  requests: number;
+  cpu: number;
+  memory: number;
+}> = [
   { id: "api-gateway", name: "API Gateway", status: "healthy", latency: 12, requests: 45230, cpu: 23, memory: 412 },
   { id: "auth-service", name: "Auth Service", status: "healthy", latency: 8, requests: 12450, cpu: 15, memory: 256 },
   { id: "agent-runner", name: "Agent Runner", status: "degraded", latency: 340, requests: 890, cpu: 67, memory: 1024 },
@@ -307,13 +317,14 @@ function MetricCard({ metric }: { metric: typeof METRIC_CARDS[0] }) {
 
 // System Service Card
 function ServiceCard({ service }: { service: typeof SYSTEM_SERVICES[0] }) {
-  const statusConfig = {
+  const statusConfig: Record<ServiceStatus, { label: string; color: string; icon: typeof Check }> = {
     healthy: { label: "HEALTHY", color: "brand-green", icon: Check },
     degraded: { label: "DEGRADED", color: "brand-amber", icon: AlertTriangle },
     maintenance: { label: "MAINT", color: "brand-blue", icon: Settings },
-  }[service.status];
+  };
 
-  const StatusIcon = statusConfig.icon;
+  const config = statusConfig[service.status];
+  const StatusIcon = config.icon;
 
   return (
     <div className="nb-card p-4 hover:bg-[var(--bg-muted)] transition-colors">
