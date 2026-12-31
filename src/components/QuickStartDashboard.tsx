@@ -75,7 +75,9 @@ const QUICK_ACTIONS = [
   { name: "Invite Team", icon: Users, href: "/workspaces/invite" },
 ];
 
-const RECENT_ACTIVITY = [
+type ActivityType = "success" | "info" | "warning" | "error";
+
+const RECENT_ACTIVITY: { user: string; action: string; target: string; time: string; type: ActivityType }[] = [
   {
     user: "Sofia Martinez",
     action: "deployed build #4821",
@@ -113,7 +115,9 @@ const RECENT_ACTIVITY = [
   },
 ];
 
-const SERVICES = [
+type ServiceStatus = "healthy" | "degraded" | "maintenance";
+
+const SERVICES: { name: string; status: ServiceStatus; latency: string; req: string }[] = [
   { name: "API Gateway", status: "healthy", latency: "45ms", req: "12.4k/hr" },
   { name: "Auth Service", status: "healthy", latency: "32ms", req: "8.1k/hr" },
   { name: "Agent Runner", status: "degraded", latency: "210ms", req: "3.2k/hr" },
@@ -122,16 +126,20 @@ const SERVICES = [
   { name: "Telemetry", status: "healthy", latency: "8ms", req: "44k/hr" },
 ];
 
-type StatusType = "healthy" | "degraded" | "maintenance" | "error" | "success" | "info" | "warning";
+type ServiceStatus = "healthy" | "degraded" | "maintenance";
+type ActivityType = "success" | "info" | "warning" | "error";
 
-const STATUS_CONFIG: Record<StatusType, { label: string; color: string; bg: string }> = {
+const SERVICE_STATUS_CONFIG: Record<ServiceStatus, { label: string; color: string; bg: string }> = {
   healthy: { label: "Healthy", color: "text-emerald-600", bg: "bg-emerald-500/10" },
   degraded: { label: "Degraded", color: "text-amber-600", bg: "bg-amber-500/10" },
   maintenance: { label: "Maintenance", color: "text-slate-600", bg: "bg-slate-500/10" },
-  error: { label: "Error", color: "text-rose-600", bg: "bg-rose-500/10" },
+};
+
+const ACTIVITY_STATUS_CONFIG: Record<ActivityType, { label: string; color: string; bg: string }> = {
   success: { label: "Success", color: "text-emerald-600", bg: "bg-emerald-500/10" },
   info: { label: "Info", color: "text-brand-600", bg: "bg-brand-500/10" },
   warning: { label: "Warning", color: "text-amber-600", bg: "bg-amber-500/10" },
+  error: { label: "Error", color: "text-rose-600", bg: "bg-rose-500/10" },
 };
 
 export function QuickStartDashboard() {
@@ -291,7 +299,7 @@ export function QuickStartDashboard() {
               <h3 className="text-sm font-bold text-[var(--text-primary)] mb-4">System Services</h3>
               <div className="space-y-3">
                 {SERVICES.map((service) => {
-                  const config = STATUS_CONFIG[service.status];
+                  const config = SERVICE_STATUS_CONFIG[service.status];
                   return (
                     <div key={service.name} className="flex items-center justify-between p-2.5 rounded-lg bg-[var(--bg-muted)]/50 border border-transparent hover:border-[var(--border-color)]/50 transition-colors">
                       <div className="flex items-center gap-3">
@@ -326,7 +334,7 @@ export function QuickStartDashboard() {
               </div>
               <div className="space-y-3">
                 {RECENT_ACTIVITY.map((item, idx) => {
-                  const config = STATUS_CONFIG[item.type as StatusType];
+                  const config = ACTIVITY_STATUS_CONFIG[item.type];
                   return (
                     <div key={idx} className="flex items-start gap-3 p-2.5 rounded-lg bg-[var(--bg-muted)]/30">
                       <div className={`h-2 w-2 rounded-full ${config.color} shrink-0 mt-0.5`} />
