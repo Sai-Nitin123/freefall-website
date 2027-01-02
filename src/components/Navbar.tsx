@@ -25,8 +25,8 @@ export function Navbar() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-200 ${
-        scrolled
-          ? "bg-[var(--bg-canvas)]/90 backdrop-blur-md border-b border-[var(--border-color)] shadow-sm"
+        scrolled || mobileOpen
+          ? "bg-[var(--bg-canvas)]/95 backdrop-blur-md border-b border-[var(--border-color)] shadow-sm"
           : "bg-transparent"
       }`}
     >

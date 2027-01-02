@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, Download, Smartphone, Terminal, Layers, Zap, CheckCircle } from "lucide-react";
+import { ArrowRight, Download, LayoutDashboard, Smartphone, Terminal, Layers, Zap, CheckCircle } from "lucide-react";
 import { siteConfig } from "@/data/site";
+import { QuickStartDashboard } from "@/components/QuickStartDashboard";
 
 const features = [
   {
@@ -53,8 +54,15 @@ export default function HomePage() {
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-slide-up" style={{ animationDelay: "200ms" }}>
               <Link
-                href="/docs/getting-started"
+                href="/dashboard"
                 className="btn-primary w-full sm:w-auto"
+              >
+                <LayoutDashboard className="h-4 w-4" />
+                Open Dashboard
+              </Link>
+              <Link
+                href="/docs/getting-started"
+                className="btn-secondary w-full sm:w-auto"
               >
                 Get Started
                 <ArrowRight className="h-4 w-4" />
@@ -63,7 +71,7 @@ export default function HomePage() {
                 href="https://github.com/freefall-ide/freefall/releases"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-secondary w-full sm:w-auto"
+                className="btn-ghost w-full sm:w-auto"
               >
                 <Download className="h-4 w-4" />
                 Download APK
@@ -91,6 +99,27 @@ export default function HomePage() {
             </defs>
             <rect width="100%" height="100%" fill="url(#grid)" />
           </svg>
+        </div>
+      </section>
+
+      <section className="section pt-4" aria-labelledby="dashboard-preview-heading">
+        <div className="container-page">
+          <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <span className="badge-brand mb-2">Interactive Console</span>
+              <h2 id="dashboard-preview-heading" className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
+                Workspace &amp; Telemetry Dashboard
+              </h2>
+              <p className="mt-1 text-sm sm:text-base text-[var(--text-secondary)]">
+                Inspect live builds, runtime services, and staging sync from one clean view.
+              </p>
+            </div>
+            <Link href="/dashboard" className="btn-secondary self-start text-xs px-3.5 py-2">
+              Launch Full View
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+          <QuickStartDashboard embedded />
         </div>
       </section>
 

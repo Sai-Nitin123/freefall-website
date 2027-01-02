@@ -4,6 +4,7 @@ export const siteConfig = {
   description:
     "Official help center, documentation, tutorials, and guides for Freefall IDE on Android.",
   navLinks: [
+    { label: "Dashboard", href: "/dashboard" },
     { label: "Docs", href: "/docs" },
     { label: "Tutorials", href: "/tutorials" },
     { label: "FAQ", href: "/faq" },
