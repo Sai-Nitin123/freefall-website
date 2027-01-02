@@ -1,14 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Contrast } from "lucide-react";
+import { Sun, Moon } from "lucide-react";
 
 export function ThemeToggle() {
   const [isDark, setIsDark] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const saved = localStorage.getItem("freefall-nb-theme");
-    if (saved === "dark") {
+    setMounted(true);
+    const saved = localStorage.getItem("freefall-theme");
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const initialDark = saved === "dark" || (!saved && prefersDark);
+    if (initialDark) {
       document.documentElement.classList.add("dark");
       setIsDark(true);
     }
@@ -19,23 +23,38 @@ export function ThemeToggle() {
     setIsDark(next);
     if (next) {
       document.documentElement.classList.add("dark");
-      localStorage.setItem("freefall-nb-theme", "dark");
+      localStorage.setItem("freefall-theme", "dark");
     } else {
       document.documentElement.classList.remove("dark");
-      localStorage.setItem("freefall-nb-theme", "light");
+      localStorage.setItem("freefall-theme", "light");
     }
   };
+
+  if (!mounted) {
+    return (
+      <button
+        type="button"
+        className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--bg-muted)] text-[var(--text-muted)]"
+        aria-hidden="true"
+      >
+        <Sun className="h-5 w-5" />
+      </button>
+    );
+  }
 
   return (
     <button
       type="button"
       onClick={toggle}
-      className="nb-btn inline-flex h-9 items-center gap-1.5 bg-[var(--bg-surface)] px-3 font-mono text-xs font-bold uppercase text-[var(--text-primary)]"
-      title={isDark ? "Switch to White mode" : "Invert to Black mode"}
-      aria-label="Invert Black and White theme"
+      className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--bg-muted)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--border-color)] transition-colors"
+      title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
     >
-      <Contrast className="h-3.5 w-3.5" />
-      <span className="hidden sm:inline">{isDark ? "WHITE" : "BLACK"}</span>
+      {isDark ? (
+        <Sun className="h-5 w-5 text-amber-500" />
+      ) : (
+        <Moon className="h-5 w-5" />
+      )}
     </button>
   );
 }

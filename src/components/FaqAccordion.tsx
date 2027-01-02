@@ -12,29 +12,25 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
       {items.map((item, idx) => {
         const isOpen = openIndex === idx;
         return (
-          <div
+          <details
             key={item.question}
-            className="rounded-xl border border-surface-border bg-surface-card/70"
+            className="card group"
+            open={isOpen}
+            onToggle={() => setOpenIndex(isOpen ? null : idx)}
           >
-            <button
-              type="button"
-              onClick={() => setOpenIndex(isOpen ? null : idx)}
-              className="flex w-full items-center justify-between px-5 py-4 text-left"
-              aria-expanded={isOpen}
-            >
-              <span className="font-medium text-white pr-4">{item.question}</span>
+            <summary className="flex items-center justify-between cursor-pointer list-none px-5 py-4">
+              <span className="font-medium text-[var(--text-primary)] pr-4">{item.question}</span>
               <ChevronDown
-                className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${
-                  isOpen ? "rotate-180 text-brand-400" : ""
+                className={`h-5 w-5 shrink-0 text-[var(--text-muted)] transition-transform duration-200 ${
+                  isOpen ? "rotate-180 text-brand-600 dark:text-brand-400" : ""
                 }`}
+                aria-hidden="true"
               />
-            </button>
-            {isOpen && (
-              <div className="border-t border-surface-border px-5 py-4 text-sm leading-relaxed text-slate-300">
-                {item.answer}
-              </div>
-            )}
-          </div>
+            </summary>
+            <div className="border-t border-[var(--border-color)] px-5 pb-4 pt-2 text-[var(--text-secondary)] leading-relaxed animate-slide-down">
+              {item.answer}
+            </div>
+          </details>
         );
       })}
     </div>

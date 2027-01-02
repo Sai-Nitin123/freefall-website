@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Clock } from "lucide-react";
+import { ArrowLeft, Clock, ChevronRight } from "lucide-react";
 import { getTutorialBySlug, tutorialsData } from "@/data/tutorials";
 import { CodeBlock } from "@/components/CodeBlock";
 
@@ -28,48 +28,46 @@ export default function TutorialDetailPage({
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <div className="container-page section">
       <Link
         href="/tutorials"
-        className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-white mb-6"
+        className="inline-flex items-center gap-2 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors mb-8"
       >
-        <ArrowLeft className="h-3.5 w-3.5" />
+        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         Back to Tutorials
       </Link>
 
-      <header className="space-y-3 border-b border-surface-border pb-6 mb-8">
-        <div className="flex items-center gap-3 text-xs">
-          <span className="rounded-full bg-brand-600/20 px-2.5 py-0.5 font-medium text-brand-300">
-            {tutorial.category}
-          </span>
-          <span className="inline-flex items-center gap-1 text-slate-400">
-            <Clock className="h-3.5 w-3.5" />
+      <header className="mb-12 space-y-3 border-b border-[var(--border-color)] pb-8">
+        <div className="flex items-center gap-3 text-sm">
+          <span className="badge-primary">{tutorial.category}</span>
+          <span className="inline-flex items-center gap-1 text-[var(--text-muted)]">
+            <Clock className="h-4 w-4" aria-hidden="true" />
             {tutorial.duration}
           </span>
         </div>
-        <h1 className="text-3xl font-bold tracking-tight text-white">
+        <h1 className="text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
           {tutorial.title}
         </h1>
-        <p className="text-slate-400 leading-relaxed">{tutorial.summary}</p>
+        <p className="text-lg text-[var(--text-secondary)] leading-relaxed max-w-3xl">
+          {tutorial.summary}
+        </p>
       </header>
 
       <ol className="space-y-8">
         {tutorial.steps.map((step, index) => (
-          <li
-            key={step.title}
-            className="rounded-xl border border-surface-border bg-surface-card/60 p-6"
-          >
-            <div className="flex items-center gap-3 mb-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-600/20 text-xs font-semibold text-brand-300">
+          <li key={step.title} className="space-y-4">
+            <div className="flex items-start gap-4">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-light)] text-brand-600 dark:text-brand-400 font-bold text-lg font-mono">
                 {index + 1}
               </span>
-              <h2 className="text-lg font-semibold text-white">{step.title}</h2>
+              <div>
+                <h2 className="text-xl font-semibold text-[var(--text-primary)]">{step.title}</h2>
+                <p className="mt-1 text-[var(--text-secondary)] leading-relaxed">{step.description}</p>
+              </div>
             </div>
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-              {step.description}
-            </p>
             {step.code && (
               <CodeBlock
+                title={step.code.title}
                 language={step.code.language}
                 content={step.code.content}
               />
@@ -77,6 +75,23 @@ export default function TutorialDetailPage({
           </li>
         ))}
       </ol>
+
+      <nav className="mt-12 flex items-center justify-between border-t border-[var(--border-color)] pt-8" aria-label="Tutorial navigation">
+        <Link
+          href="/tutorials"
+          className="inline-flex items-center gap-2 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+        >
+          <ChevronRight className="h-4 w-4 rotate-180" aria-hidden="true" />
+          All Tutorials
+        </Link>
+        <Link
+          href="/docs"
+          className="inline-flex items-center gap-2 text-sm font-medium text-brand-600 dark:text-brand-400 hover:text-brand-500 dark:hover:text-brand-300 transition-colors"
+        >
+          Documentation
+          <ChevronRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
+      </nav>
     </div>
   );
 }

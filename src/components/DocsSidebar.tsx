@@ -1,91 +1,112 @@
-"use client";
-
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { docCategories, docsData } from "@/data/docs";
+import { ChevronRight, FileText, FolderOpen, Terminal, Key, Cloud, Layers } from "lucide-react";
+import { docsData } from "@/data/docs";
 
-const referenceLinks = [
-  { href: "/docs/tabs", title: "Core App Tabs" },
-  { href: "/docs/api-keys", title: "AI API Keys (BYOK)" },
-  { href: "/docs/termux-pc", title: "Termux & PC Pairing" },
-  { href: "/docs/cloud-build", title: "Cloud Build & APKs" },
-  { href: "/docs/workspaces", title: "Workspaces" },
-  { href: "/docs/security", title: "Security & Privacy" },
-];
+const categoryIcons: Record<string, React.ComponentType<{ className?: string }>> = {
+  "Getting Started": FileText,
+  "Workspace": FolderOpen,
+  "Editor": Terminal,
+  "Security": Key,
+  "Cloud": Cloud,
+  "Advanced": Layers,
+};
 
-export function DocsSidebar() {
+export function DocsSidebar({
+  currentCategory,
+  currentSlug,
+}: {
+  currentCategory?: string;
+  currentSlug?: string;
+}) {
   const pathname = usePathname();
 
-  return (
-    <aside className="w-full md:w-64 shrink-0">
-      <div className="md:sticky md:top-24 space-y-6 rounded-2xl border border-surface-border bg-surface-card/70 p-4 backdrop-blur-sm">
-        <Link
-          href="/docs"
-          className={`block rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-            pathname === "/docs"
-              ? "bg-brand-600/20 text-brand-300"
-              : "text-slate-300 hover:bg-surface hover:text-white"
-          }`}
-        >
-          Overview
-        </Link>
+  const categories = [...new Set(docsData.map((d) => d.category))];
 
-        {docCategories.map((category) => {
-          const items = docsData.filter((doc) => doc.category === category);
+  return (
+    <nav className="flex-1 overflow-y-auto p-4 lg:p-6" aria-label="Documentation sections">
+      <ul className="space-y-6">
+        {categories.map((category) => {
+          const Icon = categoryIcons[category] || FileText;
+          const pages = docsData.filter((d) => d.category === category);
+          const isActiveCategory = category === currentCategory;
+
           return (
-            <div key={category} className="space-y-1.5">
-              <p className="px-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
+            <li key={category}>
+              <div className="mb-2 flex items-center gap-2 px-2 py-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                <Icon className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
                 {category}
-              </p>
-              <ul className="space-y-1">
-                {items.map((doc) => {
-                  const href = `/docs/${doc.slug}`;
-                  const active = pathname === href;
+              </div>
+              <ul className="space-y-1 ml-6 border-l border-[var(--border-color)] pl-3">
+                {pages.map((page) => {
+                  const isActive = page.slug === currentSlug;
+                  const href = `/docs/${page.slug}`;
+
                   return (
-                    <li key={doc.slug}>
+                    <li key={page.slug}>
                       <Link
                         href={href}
-                        className={`block rounded-lg px-3 py-1.5 text-sm transition-colors ${
-                          active
-                            ? "bg-brand-600/20 font-medium text-brand-300"
-                            : "text-slate-400 hover:bg-surface hover:text-white"
+                        className={`block rounded-lg px-3 py-2 text-sm transition-colors ${
+                          isActive
+                            ? "bg-[var(--brand-light)] text-brand-700 dark:text-brand-300 font-medium"
+                            : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-muted)]"
                         }`}
+                        aria-current={isActive ? "page" : undefined}
                       >
-                        {doc.title}
+                        {page.title}
                       </Link>
                     </li>
                   );
                 })}
               </ul>
-            </div>
+            </li>
           );
         })}
+      </ul>
 
-        <div className="space-y-1.5 border-t border-surface-border/70 pt-4">
-          <p className="px-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
-            Reference
-          </p>
-          <ul className="space-y-1">
-            {referenceLinks.map((item) => {
-              const active = pathname === item.href;
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className={`block rounded-lg px-3 py-1.5 text-sm transition-colors ${
-                      active
-                        ? "bg-brand-600/20 font-medium text-brand-300"
-                        : "text-slate-400 hover:bg-surface hover:text-white"
-                    }`}
-                  >
-                    {item.title}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+      <div className="mt-8 border-t border-[var(--border-color)] pt-6">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+          Resources
+        </p>
+        <ul className="space-y-1">
+          <li>
+            <Link
+              href="/tutorials"
+              className="block rounded-lg px-3 py-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-muted)] transition-colors"
+            >
+              Tutorials
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/faq"
+              className="block rounded-lg px-3 py-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-muted)] transition-colors"
+            >
+              FAQ
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="https://github.com/freefall-ide/freefall"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block rounded-lg px-3 py-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-muted)] transition-colors"
+            >
+              GitHub Repository
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="https://github.com/freefall-ide/freefall/issues"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block rounded-lg px-3 py-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-muted)] transition-colors"
+            >
+              Report an Issue
+            </Link>
+          </li>
+        </ul>
       </div>
-    </aside>
+    </nav>
   );
 }

@@ -7,14 +7,12 @@ export const siteConfig = {
     { label: "Docs", href: "/docs" },
     { label: "Tutorials", href: "/tutorials" },
     { label: "FAQ", href: "/faq" },
-    { label: "Ask AI", href: "/assistant" },
   ],
   footerLinks: {
     resources: [
       { label: "Getting Started", href: "/docs/getting-started" },
       { label: "Workspace & Files", href: "/docs/workspace-management" },
       { label: "Tutorials", href: "/tutorials" },
-      { label: "AI Assistant", href: "/assistant" },
       { label: "FAQ", href: "/faq" },
     ],
     project: [
